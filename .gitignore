@@ -1,0 +1,41 @@
+# Entorno virtual
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Entorno/secretos
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Compilados/paquetes
+dist/
+build/
+*.egg-info/
+
+# SQLite/DB locales
+*.sqlite3
+*.db
+
+# Coverage/tests
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Node/npm si existiera
+node_modules/
+
+# Imágenes generadas temporales (si aplicara)
+# static/uploads/tmp/

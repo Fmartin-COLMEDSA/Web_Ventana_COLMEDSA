@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Educación Médica | COLMEDSA</title>
+  <meta name="description" content="Portal de cursos y educación médica continua del Colegio de Médicos de la Provincia de Salta" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link rel="icon" href="/static/img/logos/favicon.ico" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/static/img/logos/escudo-colmedsa-redondo.png" alt="Escudo COLMEDSA" class="brand-shield" />
+        <img src="/static/img/logos/colmedsa-logo-dark.png" alt="Colegio de Médicos de la Provincia de Salta" class="brand-logo" />
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="topNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="top-nav" id="topNav">
+        <a href="https://www.colmedsa.com.ar/" target="_blank" rel="noopener">Inicio</a>
+        <a class="active" href="#">Educación Médica</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+        <a href="https://www.colmedsa.com.ar/contacto.html" target="_blank" rel="noopener">Contacto</a>
+      </nav>
+    </div>
+
+  <!-- Modal de inscripción -->
+  <div id="insModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="insModalBackdrop"></div>
+    <div class="modal-content modal-content--light" role="document" aria-labelledby="insModalTitle" aria-describedby="insModalDesc">
+      <button class="modal-close" id="insModalClose" aria-label="Cerrar">×</button>
+      <h3 id="insModalTitle" class="modal-title">Inscripción al curso</h3>
+      <form id="insForm">
+        <input type="hidden" id="insCursoId" />
+        <div class="form-grid-2">
+          <div class="col-span-2">
+            <label for="insDni" class="label">DNI</label>
+            <input id="insDni" class="input" type="text" required pattern="^[0-9 .-]+$" minlength="7" maxlength="14" inputmode="numeric" aria-describedby="insModalDesc" />
+          </div>
+          <div>
+            <label for="insFirst" class="label">Nombre</label>
+            <input id="insFirst" class="input" type="text" required />
+          </div>
+          <div>
+            <label for="insLast" class="label">Apellido</label>
+            <input id="insLast" class="input" type="text" required />
+          </div>
+          <div class="col-span-2">
+            <label for="insEmail" class="label">Email</label>
+            <input id="insEmail" class="input" type="email" required />
+          </div>
+        </div>
+        <p id="insModalDesc" class="sr-only">Complete los datos requeridos para confirmar su inscripción al curso seleccionado.</p>
+        <div id="insMsg" class="form-msg" role="status" aria-live="polite"></div>
+        <div class="form-actions-right">
+          <button type="button" class="btn" id="insCancel">Cancelar</button>
+          <button type="submit" class="btn primary" id="insSubmit">Confirmar inscripción</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de alerta simple -->
+  <div id="alertModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertText">
+    <div class="modal-backdrop" id="alertBackdrop"></div>
+    <div class="modal-content alert-content" role="document">
+      <h3 id="alertTitle" class="alert-title">Mensaje</h3>
+      <p id="alertText" class="alert-text"></p>
+      <div class="alert-actions">
+        <button type="button" class="btn primary" id="alertOk">OK</button>
+      </div>
+    </div>
+  </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <h1>Educación Médica Continua</h1>
+        <p>Capacitate con cursos y actividades académicas del Colegio de Médicos de Salta. Modalidades presencial y virtual.</p>
+      </div>
+      <div class="hero-badges"></div>
+    </div>
+  </section>
+
+  <!-- Filtros simples (placeholder futuro) -->
+  <section class="filters container">
+    <div class="filters-row one-line">
+      <div class="filter-group filter-group--modalidad">
+        <label for="selModalidad" class="sr-only">Modalidad</label>
+        <select id="selModalidad" aria-label="Modalidad">
+          <option value="">Todas</option>
+          <option value="Presencial">Presencial</option>
+          <option value="Virtual">Virtual</option>
+          <option value="Presencial y Virtual">Híbrida</option>
+        </select>
+      </div>
+      <div class="filter-group filter-group--buscar">
+        <label for="txtBuscar" class="sr-only">Buscar</label>
+        <input id="txtBuscar" type="search" placeholder="Buscar: título, temática, modalidad..." aria-label="Buscar" />
+      </div>
+      <div class="filter-actions">
+        <button id="clearFiltersTop" class="btn" aria-label="Limpiar filtros">Limpiar filtros</button>
+      </div>
+    </div>
+    <div id="resultCount" class="result-count" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- Listado de cursos -->
+  <main class="container" id="catalogo">
+    <div id="estado" class="estado" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Cargando cursos...</span>
+    </div>
+    <div id="cursosGrid" class="grid"></div>
+  </main>
+
+  <!-- Modal para visualizar imagen ampliada -->
+  <div id="imgModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="imgModalBackdrop"></div>
+    <div class="modal-content" role="document">
+      <button class="modal-close" id="imgModalClose" aria-label="Cerrar">×</button>
+      <div class="img-controls">
+        <button class="ctrl" id="zoomOut" title="Reducir">−</button>
+        <button class="ctrl" id="zoomReset" title="Ajustar">100%</button>
+        <button class="ctrl" id="zoomIn" title="Ampliar">+</button>
+      </div>
+      <div class="img-viewport" id="imgViewport">
+        <img id="imgModalImg" alt="Afiche del curso" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie -->
+  <footer class="site-footer" id="contacto">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <img src="/static/img/logos/colmedsa-logo-dark.png" alt="Colegio de Médicos de Salta" class="footer-logo" />
+      </div>
+      <div class="footer-contact">
+        <div class="contact-title">SEDE CENTRAL</div>
+        <div class="contact-lines">
+          <div>Marcelo T. de Alvear N° 1310 (C.P. 4400) Salta - Argentina</div>
+          <div>Tel./Fax: (0387) 4213355 / 4212527 / 4714703</div>
+          <div><a href="mailto:info@colmedsa.com.ar">info@colmedsa.com.ar</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="copy">© <span id="anio"></span> COLMEDSA. Todos los derechos reservados.</div>
+  </footer>
+
+  <script src="/static/js/main.js" defer></script>
+</body>
+</html>

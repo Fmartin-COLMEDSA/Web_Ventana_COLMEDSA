@@ -1,0 +1,52 @@
+{
+  "version": "0.2",
+  "language": "es,en",
+  "caseSensitive": true,
+  "words": [
+    "VARCHAR",
+    "SERIAL",
+    "TIMESTAMP",
+    "BOOLEAN",
+    "UNIQUE",
+    "shortname",
+    "matriculaciones",
+    "usuarios",
+    "cursos",
+    "admin",
+    "dni",
+    "jwt",
+    "fastapi",
+    "sqlalchemy",
+    "pydantic",
+    "jinja2",
+    "uvicorn",
+    "postgresql",
+    "direccion",
+    "Moodle"
+  ],
+  "ignorePaths": [
+    "**/.venv/**",
+    "**/__pycache__/**",
+    "**/node_modules/**",
+    "**/static/**",
+    "**/migrations/**"
+  ],
+  "languageSettings": [
+    {
+      "languageId": "markdown",
+      "ignoreRegExpList": [
+        "/```[a-z]*[\\s\\S]*?```/"
+      ]
+    }
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": "./cspell-words.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": [
+    "project-words"
+  ]
+}
